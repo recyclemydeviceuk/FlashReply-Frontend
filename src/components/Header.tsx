@@ -145,7 +145,7 @@ const OTHER_CHANNELS: ChannelItem[] = [
   },
 ];
 
-export default function Header() {
+export default function Header({ fullWidth = false }: { fullWidth?: boolean } = {}) {
   const [langOpen, setLangOpen] = useState(false);
   const [activeLang, setActiveLang] = useState<Language>(LANGUAGES[0]);
   const [featuresOpen, setFeaturesOpen] = useState(false);
@@ -208,8 +208,8 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white border-b border-gray-100">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-6 lg:px-10">
+    <header className={`sticky top-0 z-50 w-full ${fullWidth ? 'bg-[#cafde8]' : 'bg-white border-b border-gray-100'}`}>
+      <div className={`${fullWidth ? 'w-full px-10 lg:px-20' : 'mx-auto max-w-7xl px-6 lg:px-10'} flex h-20 items-center justify-between`}>
         {/* Left: Logo + Nav */}
         <div className="flex items-center gap-12">
           <a href="/" className="flex items-center">
@@ -235,11 +235,11 @@ export default function Header() {
               onMouseEnter={openFeatures}
               onMouseLeave={scheduleCloseFeatures}
             >
-              <div className="rounded-full bg-gradient-to-r from-primary via-primary-300 to-[#6be3c6] p-[1.5px]">
+              <div className={`rounded-full p-[1.5px] ${fullWidth ? 'bg-primary' : 'bg-gradient-to-r from-primary via-primary-300 to-[#6be3c6]'}`}>
                 <button
                   type="button"
                   onClick={() => setFeaturesOpen((v) => !v)}
-                  className="flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-[15px] font-medium text-gray-900 transition-colors hover:text-primary"
+                  className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[15px] font-medium text-gray-900 transition-colors hover:text-primary ${fullWidth ? 'bg-[#cafde8]' : 'bg-white'}`}
                   aria-haspopup="menu"
                   aria-expanded={featuresOpen}
                 >
@@ -371,18 +371,24 @@ export default function Header() {
           </div>
 
           {/* Divider */}
-          <span className="hidden sm:block h-6 w-px bg-gray-200" />
+          <span className={`hidden sm:block h-6 w-px ${fullWidth ? 'bg-emerald-700/20' : 'bg-gray-200'}`} />
 
           {/* CTA */}
           <a
-            href="#waitlist"
-            className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#fff475] via-[#b7f383] to-[#6be3c6] px-5 py-2.5 text-[14px] font-semibold text-gray-900 transition-transform active:scale-[0.98]"
+            href={fullWidth ? '#discovery-call' : '#waitlist'}
+            className={`group inline-flex items-center gap-2 rounded-full transition-colors active:scale-[0.98] ${
+              fullWidth
+                ? 'border-2 border-gray-900 bg-transparent text-gray-900 hover:bg-gray-900 hover:text-white px-7 py-3 text-[16px] font-semibold'
+                : 'bg-gradient-to-r from-[#fff475] via-[#b7f383] to-[#6be3c6] text-gray-900 px-5 py-2.5 text-[14px] font-semibold'
+            }`}
           >
             Join the Waitlist
-            <Sparkles
-              className="h-4 w-4 text-gray-900 transition-transform group-hover:rotate-12"
-              strokeWidth={2.25}
-            />
+            {!fullWidth && (
+              <Sparkles
+                className="h-4 w-4 text-gray-900 transition-transform group-hover:rotate-12"
+                strokeWidth={2.25}
+              />
+            )}
           </a>
         </div>
       </div>
@@ -394,7 +400,7 @@ export default function Header() {
           onMouseEnter={openFeatures}
           onMouseLeave={scheduleCloseFeatures}
         >
-          <div className="mx-auto max-w-7xl px-6 lg:px-10">
+          <div className={`${fullWidth ? 'w-full px-10 lg:px-20' : 'mx-auto max-w-7xl px-6 lg:px-10'}`}>
             <div className="mt-3 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-[0_20px_60px_-20px_rgba(17,24,39,0.25)] ring-1 ring-black/5">
               <div className="grid grid-cols-1 gap-10 p-8 lg:grid-cols-[1.45fr_1.1fr_0.85fr]">
                 {/* Column 1: Features */}
@@ -507,7 +513,7 @@ export default function Header() {
                 {/* Column 3: Platform Overview card */}
                 <a
                   href="#tour"
-                  className="group relative flex flex-col overflow-hidden rounded-2xl bg-gradient-to-br from-primary-700 via-primary-600 to-primary-500 p-6 text-white transition-shadow hover:shadow-xl"
+                  className={`group relative flex flex-col overflow-hidden rounded-2xl p-6 text-white transition-shadow hover:shadow-xl ${fullWidth ? 'bg-primary-700' : 'bg-gradient-to-br from-primary-700 via-primary-600 to-primary-500'}`}
                 >
                   <SectionHeading tone="onPrimary">Platform Overview</SectionHeading>
 
